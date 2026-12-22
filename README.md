@@ -1,7 +1,11 @@
-# Brain Gym Reel Studio
+# MindFuel Lab — Reel Studio
 
-A **100% free, local hybrid Instagram Reel generator** built with **Remotion**, **`edge-tts`** (free neural voiceover), and **FFmpeg**.  
-Designed for Brain Gym content — starting with **117 curated unique-answer riddles**, ready to expand into mental math and spot-the-difference later.
+A **100% free, local hybrid Instagram Reels & YouTube Shorts generator** built with **Remotion**, **`edge-tts`** (free neural voiceover), and **FFmpeg**.  
+Designed for **MindFuel Lab** — starting with **117 curated unique-answer riddles**, ready to expand into mental math and spot-the-difference later.
+
+- **YouTube:** https://www.youtube.com/@themindfuel_lab
+- **Instagram:** https://www.instagram.com/themindfuel.lab/
+- **Email:** `hello.themindfuellab@gmail.com`
 
 > See [HOW_IT_WORKS.md](HOW_IT_WORKS.md) for the full architecture breakdown (local vs. internet, no API keys needed, timing flow, and when you need Antigravity).
 
@@ -9,7 +13,7 @@ Designed for Brain Gym content — starting with **117 curated unique-answer rid
 
 ## Quick Start
 
-From `d:\my_projects\content creation`:
+From the project root directory:
 
 ```powershell
 npm run ui
@@ -37,7 +41,7 @@ ffmpeg -version
 ### 2. Clone the Repository
 ```powershell
 git clone <your-repo-url>
-cd "content creation"
+cd <repo-folder>
 ```
 
 ### 3. Install Node Dependencies (Remotion, React, Fonts)

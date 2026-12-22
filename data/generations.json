@@ -1,5 +1,95 @@
 [
   {
+    "id": "gen-1797964048769",
+    "riddleId": "riddle-001",
+    "version": 4,
+    "parentId": null,
+    "revisionNote": "updated the comment and share section",
+    "filename": "riddle-001_v4_bright-idea_2026-12-22T18-27-28.mp4",
+    "videoUrl": "/videos/riddle-001_v4_bright-idea_2026-12-22T18-27-28.mp4",
+    "themeId": "bright-idea",
+    "voice": "en-US-AndrewNeural",
+    "brandName": "MINDFUEL LAB",
+    "brandHandle": "@themindfuel.lab",
+    "customBackground": null,
+    "timerMode": "manual",
+    "timerSeconds": 12,
+    "noTts": false,
+    "hook": "Only sharp minds get this.",
+    "riddle": "I speak without a mouth and hear without ears. I have no body, but I come alive with the wind. What am I?",
+    "hint": "Think about a sound that repeats itself in nature",
+    "answer": "An echo",
+    "createdAt": "2026-12-22T18:27:29.120Z",
+    "comments": [
+      {
+        "id": "cmt-1797964049120",
+        "text": "Revision note: updated the comment and share section",
+        "createdAt": "2026-12-22T18:27:29.120Z"
+      }
+    ],
+    "status": "done"
+  },
+  {
+    "id": "gen-1797963288263",
+    "riddleId": "riddle-001",
+    "version": 3,
+    "parentId": null,
+    "revisionNote": "Updated the brand name and handle",
+    "filename": "riddle-001_v3_bright-idea_2026-12-22T18-14-48.mp4",
+    "videoUrl": "/videos/riddle-001_v3_bright-idea_2026-12-22T18-14-48.mp4",
+    "themeId": "bright-idea",
+    "voice": "en-US-AndrewNeural",
+    "brandName": "MINDFUEL LAB",
+    "brandHandle": "@themindfuel.lab",
+    "customBackground": null,
+    "timerMode": "manual",
+    "timerSeconds": 12,
+    "noTts": false,
+    "hook": "Only sharp minds get this.",
+    "riddle": "I speak without a mouth and hear without ears. I have no body, but I come alive with the wind. What am I?",
+    "hint": "Think about a sound that repeats itself in nature",
+    "answer": "An echo",
+    "createdAt": "2026-12-22T18:14:48.265Z",
+    "comments": [
+      {
+        "id": "cmt-1797963288265",
+        "text": "Revision note: Updated the brand name and handle",
+        "createdAt": "2026-12-22T18:14:48.265Z"
+      }
+    ],
+    "status": "done"
+  },
+  {
+    "id": "gen-1797962951165",
+    "riddleId": "riddle-001",
+    "version": 2,
+    "parentId": null,
+    "revisionNote": "updated the handle",
+    "filename": "riddle-001_v2_bright-idea_2026-12-22T18-09-11.mp4",
+    "videoUrl": "/videos/riddle-001_v2_bright-idea_2026-12-22T18-09-11.mp4",
+    "themeId": "bright-idea",
+    "voice": "en-US-AndrewNeural",
+    "brandName": "MINDFUEL LAB",
+    "brandHandle": "@themindfuel.lab",
+    "customBackground": null,
+    "timerMode": "manual",
+    "timerSeconds": 12,
+    "noTts": false,
+    "hook": "Only sharp minds get this.",
+    "riddle": "I speak without a mouth and hear without ears. I have no body, but I come alive with the wind. What am I?",
+    "hint": "Think about a sound that repeats itself in nature",
+    "answer": "An echo",
+    "createdAt": "2026-12-22T18:09:11.507Z",
+    "comments": [
+      {
+        "id": "cmt-1797962951508",
+        "text": "Revision note: updated the handle",
+        "createdAt": "2026-12-22T18:09:11.508Z"
+      }
+    ],
+    "status": "failed"
+  },
+  {
     "id": "gen-legacy-001",
     "riddleId": "riddle-001",
     "version": 1,

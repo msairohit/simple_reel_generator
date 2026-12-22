@@ -210,6 +210,7 @@ function main() {
       compId,
       outFile,
       `--props=${propsFile}`,
+      "--timeout=120000",
     ],
     { stdio: "inherit" }
   );

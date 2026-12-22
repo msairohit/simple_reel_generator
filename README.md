@@ -139,7 +139,7 @@ content creation/
 │   ├── Root.tsx                 # Remotion compositions (all 7 themes)
 │   └── components/              # BrainGymReel, DynamicBackground, CountdownBar
 └── ui/
-    └── index.html               # Single-page Brain Gym Reel Studio interface
+    └── index.html               # Single-page MindFuel Lab Reel Studio interface
 ```
 
 ---
@@ -167,6 +167,10 @@ content creation/
 
 ## Troubleshooting
 
+- **`TimeoutError: Timed out after 25000 ms while trying to connect to the browser!`:**
+  - Normally Remotion launches its own local Headless Chrome Shell (no personal Chrome debugging needed), but on slower/busy cold starts or after a PC sleep/restart, Chrome can take longer than 25s to attach.
+  - `scripts/render-reel.mjs` now passes `--timeout=120000` to prevent premature timeouts.
+  - If it still fails, close any stuck `chrome-headless-shell` processes in Task Manager, try enabling `chrome://inspect/#remote-debugging` in Chrome, and retry the render.
 - **Voice preview / TTS fails on Python 3.9:** This project uses a local `.venv` with `aiohttp==3.10.11` pinned for Python 3.9.0 compatibility.
 - **First render is slow:** Remotion downloads Chrome Headless Shell once on the first render; subsequent renders reuse it.
 - **Re-running the server:** If port `3333` is already in use, either close the old process or run with a different port: `$env:PORT=3334; npm run ui`.

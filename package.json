@@ -1,8 +1,8 @@
 {
-  "name": "brain-gym-reels",
+  "name": "mindfuel-lab-reels",
   "version": "1.0.0",
   "private": true,
-  "description": "Free automated hybrid Reel generator for Brain Gym (riddles, mental math, spot-the-difference)",
+  "description": "Free automated hybrid Reel generator for MindFuel Lab (riddles, mental math, spot-the-difference)",
   "scripts": {
     "prepare-data": "node scripts/prepare-riddles.mjs",
     "studio": "remotion studio src/index.ts",

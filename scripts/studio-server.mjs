@@ -529,5 +529,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`\nBrain Gym Reel Studio UI running at: http://localhost:${PORT}\n`);
+  console.log(`\nMindFuel Lab Reel Studio UI running at: http://localhost:${PORT}\n`);
 });

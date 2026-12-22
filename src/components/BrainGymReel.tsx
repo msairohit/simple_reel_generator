@@ -413,14 +413,17 @@ export const BrainGymReel: React.FC<ReelProps> = ({
                 : "rgba(255,255,255,0.08)",
               border: `1px solid ${theme.cardBorder}`,
               fontFamily: theme.fontBody,
-              fontSize: 28,
+              fontSize: 26,
               fontWeight: 600,
               color: theme.textSecondary,
+              textAlign: "center",
+              lineHeight: 1.3,
+              maxWidth: 880,
             }}
           >
             {isRevealed
-              ? "Got it right? Comment below & follow for more"
-              : "Comment your guess before time runs out"}
+              ? "Got it right? Comment below, share with friends & follow for more"
+              : "Pause and comment your guess before time runs out to check later"}
           </div>
         </div>
       </AbsoluteFill>

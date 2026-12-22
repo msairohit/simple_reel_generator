@@ -99,7 +99,7 @@ function pickHook(category, index) {
       "Think fast — no cheating!",
     ],
     mind: [
-      "Daily Brain Gym challenge.",
+      "MindFuel Lab challenge.",
       "Comment your guess before the reveal!",
       "Don't scroll until you solve it.",
     ],

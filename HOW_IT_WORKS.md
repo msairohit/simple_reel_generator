@@ -1,4 +1,4 @@
-# How Brain Gym Reel Studio Works
+# How MindFuel Lab Reel Studio Works
 
 This project runs **almost completely locally on your PC** with **no API keys, no paid tools, and no AI credits required** to generate your daily/weekly riddle Reels.
 
@@ -68,7 +68,7 @@ flowchart TD
 **Come back to Antigravity when you want to:**
 - Redesign templates, typography, animations, or add new themes
 - Generate a custom **spoiler-free background image** for a weekend **Cinematic Hybrid** Reel (always describe mood/setting only — never depict or hint at the answer)
-- Add new Brain Gym formats later (e.g., **mental math** or **spot the difference**)
+- Add new MindFuel Lab formats later (e.g., **mental math** or **spot the difference**)
 
 ---
 
@@ -94,6 +94,12 @@ You **can** select, customize, and render **`Cinematic Hybrid`** Reels directly 
 
 ---
 
-## 6. Related Docs
+## 6. Troubleshooting Notes
+
+- **Browser connection timeout (`Timed out after 25000 ms while trying to connect to the browser!`):** Remotion uses its own Headless Chrome Shell, which can occasionally take longer than 25s on cold start or under heavy CPU/antivirus load. `scripts/render-reel.mjs` passes `--timeout=120000` to give it ample time. If it persists, close any stuck `chrome-headless-shell` processes, enable `chrome://inspect/#remote-debugging` in Chrome as a fallback, and retry.
+
+---
+
+## 7. Related Docs
 
 - [README.md](README.md) — Quick start, project structure, commands, and troubleshooting

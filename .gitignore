@@ -1,0 +1,40 @@
+# Dependencies & virtual environments
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Build, cache & Remotion temp files
+.remotion/
+dist/
+build/
+.cache/
+
+# Rendered video outputs & temporary render props
+output/*.mp4
+output/.props-*.json
+output/.override-*.json
+*.tmp
+
+# Environment & secrets
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Note: intentionally tracking project assets & data:
+# - data/ (riddles.json, riddles_all_unique.json, generations.json)
+# - public/backgrounds/
+# - public/voice-previews/
+# - public/sfx/
+# - public/audio/
+# - assets/ (MindFuel Lab logos & cover banner)

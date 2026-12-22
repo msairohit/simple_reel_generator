@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brain Gym Reel Studio</title>
+  <style>
+    :root {
+      --bg: #0c0e14;
+      --panel: #141822;
+      --panel-2: #1b2130;
+      --border: #2a3142;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #facc15;
+      --accent-ink: #111827;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      background: #10131c;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .status-pill {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .status-pill.running {
+      color: var(--accent);
+      border-color: rgba(250, 204, 21, 0.5);
+    }
+    main {
+      display: grid;
+      grid-template-columns: 330px 1fr 390px;
+      gap: 16px;
+      padding: 16px 20px 32px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+    @media (max-width: 1200px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font: inherit;
+      font-size: 13px;
+    }
+    textarea { resize: vertical; min-height: 62px; }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .riddle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 66vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .riddle-item {
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }
+    .riddle-item:hover { border-color: #4b5563; }
+    .riddle-item.selected {
+      border-color: var(--accent);
+      background: rgba(250, 204, 21, 0.08);
+    }
+    .riddle-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #273043;
+      color: #d1d5db;
+    }
+    .badge.unused { background: rgba(34,197,94,0.16); color: #86efac; }
+    .badge.used { background: rgba(250,204,21,0.16); color: #fde047; }
+    .riddle-text {
+      font-size: 13px;
+      line-height: 1.38;
+      color: #e5e7eb;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .theme-card {
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      background: var(--panel-2);
+      cursor: pointer;
+      transition: border-color .15s, transform .12s;
+    }
+    .theme-card:hover { transform: translateY(-2px); border-color: #6b7280; }
+    .theme-card.selected { border-color: var(--accent); }
+    .theme-thumb {
+      height: 105px;
+      background-size: cover;
+      background-position: center;
+      background-color: #0b1020;
+    }
+    .theme-thumb.neon {
+      background: radial-gradient(circle at 20% 20%, #0d1b3e, #1e0b36 70%);
+    }
+    .theme-info { padding: 8px 10px; }
+    .theme-name { font-size: 12px; font-weight: 700; }
+    .theme-desc { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.25; }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity .15s, transform .1s;
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      width: 100%;
+      padding: 13px;
+      font-size: 14px;
+    }
+    .btn-secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-small { padding: 7px 11px; font-size: 12px; }
+    video {
+      width: 100%;
+      max-height: 430px;
+      border-radius: 12px;
+      background: #000;
+      border: 1px solid var(--border);
+    }
+    .version-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+    .version-item {
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .version-item.selected { border-color: var(--accent); }
+    .version-item strong { color: var(--accent); }
+    .comments-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 130px;
+      overflow-y: auto;
+      background: #0f131d;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .comment {
+      font-size: 12px;
+      line-height: 1.35;
+      color: #e5e7eb;
+      border-left: 2px solid var(--accent);
+      padding-left: 8px;
+    }
+    .comment small { display: block; color: var(--muted); font-size: 10px; margin-top: 2px; }
+    .logs {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      background: #090b10;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px;
+      max-height: 130px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      color: #a7f3d0;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .checkbox-row input { width: auto; }
+    .banner {
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde68a;
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      display: none;
+    }
+    .empty {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      padding: 26px 12px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><span class="dot"></span> BRAIN GYM REEL STUDIO</h1>
+    <div id="jobStatus" class="status-pill">Idle — Ready to generate</div>
+  </header>
+
+  <main>
+    <!-- Column 1: Riddle Picker -->
+    <section class="card">
+      <h2>1. Choose a Riddle</h2>
+      <div class="row">
+        <select id="filterMode">
+          <option value="unused">Unused only</option>
+          <option value="all">All riddles</option>
+          <option value="used">Generated only</option>
+        </select>
+        <select id="filterCategory">
+          <option value="all">All categories</option>
+          <option value="mystery">Mystery</option>
+          <option value="logic">Logic</option>
+          <option value="nature">Nature</option>
+          <option value="everyday">Everyday</option>
+          <option value="wordplay">Wordplay</option>
+          <option value="mind">Mind</option>
+        </select>
+      </div>
+      <input id="searchInput" type="text" placeholder="Search riddles or answers..." />
+      <div id="riddleCount" style="font-size:11px;color:var(--muted);"></div>
+      <div id="riddleList" class="riddle-list"></div>
+    </section>
+
+    <!-- Column 2: Theme & Options -->
+    <section class="card">
+      <h2>2. Select Theme / Background</h2>
+      <div id="themesGrid" class="themes-grid"></div>
+
+      <div id="cinematicPanel" style="display:none;background:var(--panel-2);border:1px solid rgba(250,204,21,0.45);border-radius:11px;padding:12px;flex-direction:column;gap:10px;">
+        <div style="font-size:12px;font-weight:700;color:var(--accent);">Weekend Cinematic Background (Spoiler-Free)</div>
+        <div class="row" style="grid-template-columns:1fr auto;align-items:end;">
+          <label>Choose Image from <code>public/backgrounds/</code>
+            <select id="customBgSelect"></select>
+          </label>
+          <button id="copyBgPromptBtn" type="button" class="btn-secondary btn-small">Copy Safe Prompt</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input id="bgUploadInput" type="file" accept="image/png,image/jpeg,image/webp" style="flex:1;padding:6px;" />
+          <button id="uploadBgBtn" type="button" class="btn-secondary btn-small">Upload</button>
+        </div>
+        <small style="color:var(--muted);font-size:11px;">No API key needed: generate a spoiler-free image in Antigravity (or any free tool), upload it here, and render!</small>
+      </div>
+
+      <h2 style="margin-top:4px;">3. Customize This Video Copy</h2>
+      <div id="copyBanner" class="banner"></div>
+
+      <div class="row">
+        <label>Brand Name
+          <input id="brandName" type="text" value="MINDFUEL LAB" />
+        </label>
+        <label>Handle
+          <input id="brandHandle" type="text" value="@themindfuel.lab" />
+        </label>
+      </div>
+
+      <div class="row">
+        <label>Voice (Free edge-tts)
+          <div style="display:flex;gap:6px;">
+            <select id="voiceSelect" style="flex:1;"></select>
+            <button id="previewVoiceBtn" type="button" class="btn-secondary btn-small" title="Listen to selected voice">🔊 Play</button>
+          </div>
+          <audio id="voiceAudio" style="display:none;"></audio>
+        </label>
+        <label>Countdown Timer after riddle (seconds)
+          <input id="timerSeconds" type="number" min="4" max="20" value="12" />
+          <small style="color:var(--muted);font-weight:400;font-size:11px;">Video length is auto-dynamic (voiceover + this countdown).</small>
+        </label>
+      </div>
+
+      <label>Hook (shown at top)
+        <input id="hookInput" type="text" />
+      </label>
+      <label>Riddle Text (edits only affect this new video copy)
+        <textarea id="riddleInput"></textarea>
+      </label>
+      <div class="row">
+        <label>Hint
+          <textarea id="hintInput"></textarea>
+        </label>
+        <label>Answer
+          <textarea id="answerInput"></textarea>
+        </label>
+      </div>
+
+      <label>Revision Note / Comment for This New Copy (optional)
+        <input id="revisionNote" type="text" placeholder="e.g., Switched to female voice, faster timer..." />
+      </label>
+
+      <label class="checkbox-row" style="flex-direction:row;">
+        <input id="noTts" type="checkbox" />
+        Silent preview (skip voiceover for faster test renders)
+      </label>
+
+      <button id="generateBtn" class="btn-primary">Generate New Video Version</button>
+
+      <div id="logWrap" style="display:none;">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:5px;">Render Progress</div>
+        <div id="logBox" class="logs"></div>
+      </div>
+    </section>
+
+    <!-- Column 3: Video Preview, Version History & Comments -->
+    <section class="card">
+      <h2>4. Preview &amp; Review Versions</h2>
+      <div id="previewArea">
+        <div class="empty">Select a generated video below (or click Generate) to preview it right here.</div>
+      </div>
+
+      <div id="commentSection" style="display:none;flex-direction:column;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong id="activeVersionTitle" style="font-size:13px;"></strong>
+          <button id="cloneBtn" class="btn-secondary btn-small">Copy to Edit &amp; Re-generate</button>
+        </div>
+        <div id="versionMeta" style="font-size:11px;color:var(--muted);"></div>
+        <div id="commentsList" class="comments-box"></div>
+        <textarea id="newCommentText" placeholder="Leave review feedback on this version (e.g., make timer 6s, try PuzzleBlue theme, soften hint)..."></textarea>
+        <div class="row">
+          <button id="saveCommentBtn" class="btn-secondary btn-small">Save Comment</button>
+          <button id="copyPromptBtn" class="btn-secondary btn-small">Copy Note for AI</button>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+        <h2 style="margin:0;">Saved Versions (Preserved)</h2>
+        <select id="versionScope" style="width:auto;padding:5px 8px;font-size:11px;">
+          <option value="riddle">This riddle</option>
+          <option value="all">All riddles</option>
+        </select>
+      </div>
+      <div id="versionList" class="version-list"></div>
+    </section>
+  </main>
+
+  <script>
+    const state = {
+      riddles: [],
+      themes: [],
+      backgrounds: [],
+      voices: [],
+      generations: [],
+      selectedRiddleId: null,
+      selectedThemeId: "bright-idea",
+      selectedCustomBg: "",
+      selectedGenId: null,
+      parentGenId: null,
+      polling: false,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    async function fetchState() {
+      const res = await fetch("/api/state");
+      const data = await res.json();
+      state.riddles = data.riddles;
+      state.themes = data.themes;
+      state.backgrounds = data.backgrounds || [];
+      state.voices = data.voices;
+      state.generations = data.generations;
+
+      renderVoices();
+      renderBackgroundOptions();
+      renderThemes();
+      if (!state.selectedRiddleId && state.riddles.length) {
+        const firstUnused = state.riddles.find((r) => !r.used) || state.riddles[0];
+        selectRiddle(firstUnused.id);
+      } else {
+        renderRiddles();
+        syncPreviewForSelectedRiddle();
+      }
+
+      updateJobUI(data.activeJob);
+      if (data.activeJob && data.activeJob.status === "running") {
+        startPolling();
+      }
+    }
+
+    function syncPreviewForSelectedRiddle() {
+      const matching = state.generations.filter((g) => g.riddleId === state.selectedRiddleId);
+      if (state.selectedGenId && matching.some((g) => g.id === state.selectedGenId)) {
+        selectGeneration(state.selectedGenId);
+      } else if (matching.length) {
+        selectGeneration(matching[0].id);
+      } else {
+        state.selectedGenId = null;
+        $("previewArea").innerHTML = `<div class="empty">No generated video for <strong>${escapeHtml(state.selectedRiddleId || "")}</strong> yet.<br/><br/>Pick a theme &amp; voice, then click <strong>Generate New Video Version</strong>.</div>`;
+        $("commentSection").style.display = "none";
+        renderVersions();
+      }
+    }
+
+    function renderVoices() {
+      const el = $("voiceSelect");
+      const current = el.value;
+      el.innerHTML = state.voices
+        .map((v) => `<option value="${v.id}">${v.label}</option>`)
+        .join("");
+      if (current) el.value = current;
+    }
+
+    function renderBackgroundOptions() {
+      const sel = $("customBgSelect");
+      const current = state.selectedCustomBg || sel.value;
+      const options = [`<option value="">(Theme default background)</option>`].concat(
+        state.backgrounds.map(
+          (b) => `<option value="${escapeHtml(b.filename)}">${escapeHtml(b.filename)}</option>`
+        )
+      );
+      sel.innerHTML = options.join("");
+      if (current && state.backgrounds.some((b) => b.filename === current)) {
+        sel.value = current;
+      }
+      $("cinematicPanel").style.display =
+        state.selectedThemeId === "cinematic-hybrid" ? "flex" : "none";
+    }
+
+    function renderThemes() {
+      $("themesGrid").innerHTML = state.themes
+        .map((t) => {
+          const thumbStyle = t.bg ? `background-image:url('${t.bg}')` : "";
+          const cls = t.bg ? "theme-thumb" : "theme-thumb neon";
+          const sel = state.selectedThemeId === t.id ? "selected" : "";
+          return `
+            <div class="theme-card ${sel}" data-theme="${t.id}">
+              <div class="${cls}" style="${thumbStyle}"></div>
+              <div class="theme-info">
+                <div class="theme-name">${t.name}</div>
+                <div class="theme-desc">${t.description}</div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      document.querySelectorAll(".theme-card").forEach((card) => {
+        card.onclick = () => {
+          state.selectedThemeId = card.dataset.theme;
+          renderThemes();
+          renderBackgroundOptions();
+        };
+      });
+    }
+
+    function renderRiddles() {
+      const mode = $("filterMode").value;
+      const cat = $("filterCategory").value;
+      const q = $("searchInput").value.trim().toLowerCase();
+
+      const filtered = state.riddles.filter((r) => {
+        if (mode === "unused" && r.used) return false;
+        if (mode === "used" && !r.used) return false;
+        if (cat !== "all" && r.category !== cat) return false;
+        if (q && !(`${r.id} ${r.riddle} ${r.answer} ${r.hint}`.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      const unusedTotal = state.riddles.filter((r) => !r.used).length;
+      $("riddleCount").textContent = `Showing ${filtered.length} of ${state.riddles.length} riddles (${unusedTotal} unused)`;
+
+      if (!filtered.length) {
+        $("riddleList").innerHTML = `<div class="empty">No riddles match this filter.</div>`;
+        return;
+      }
+
+      $("riddleList").innerHTML = filtered
+        .map((r) => {
+          const sel = state.selectedRiddleId === r.id ? "selected" : "";
+          const badge = r.used
+            ? `<span class="badge used">${r.versionCount} ver</span>`
+            : `<span class="badge unused">Unused</span>`;
+          return `
+            <div class="riddle-item ${sel}" data-id="${r.id}">
+              <div class="riddle-meta">
+                <span>${r.id} • ${r.category} • ${r.difficulty}</span>
+                ${badge}
+              </div>
+              <div class="riddle-text">${escapeHtml(r.riddle)}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      document.querySelectorAll(".riddle-item").forEach((el) => {
+        el.onclick = () => selectRiddle(el.dataset.id);
+      });
+    }
+
+    function selectRiddle(id) {
+      const r = state.riddles.find((x) => x.id === id);
+      if (!r) return;
+      state.selectedRiddleId = id;
+      state.parentGenId = null;
+      state.selectedGenId = null;
+      $("copyBanner").style.display = "none";
+      $("hookInput").value = r.hook || "";
+      $("riddleInput").value = r.riddle || "";
+      $("hintInput").value = r.hint || "";
+      $("answerInput").value = r.answer || "";
+      $("timerSeconds").value = r.timerSeconds || 12;
+      $("revisionNote").value = "";
+      renderRiddles();
+      syncPreviewForSelectedRiddle();
+    }
+
+    function renderVersions() {
+      const listEl = $("versionList");
+      const scope = $("versionScope").value;
+      const items =
+        scope === "riddle"
+          ? state.generations.filter((g) => g.riddleId === state.selectedRiddleId)
+          : state.generations;
+      if (!items.length) {
+        listEl.innerHTML = `<div class="empty">${
+          scope === "riddle"
+            ? `No saved versions for ${escapeHtml(state.selectedRiddleId || "")} yet.`
+            : "No videos generated yet."
+        }</div>`;
+        return;
+      }
+      listEl.innerHTML = items
+        .map((g) => {
+          const sel = state.selectedGenId === g.id ? "selected" : "";
+          const time = new Date(g.createdAt).toLocaleString();
+          const cCount = (g.comments || []).length;
+          return `
+            <div class="version-item ${sel}" data-gen="${g.id}">
+              <div style="display:flex;justify-content:space-between;">
+                <strong>${g.riddleId} • v${g.version}</strong>
+                <span>${g.status === "rendering" ? "Rendering..." : g.status}</span>
+              </div>
+              <div style="color:#d1d5db;margin-top:3px;">${g.themeId} • ${g.voice} • ${g.timerSeconds}s</div>
+              <div style="color:var(--muted);font-size:10px;margin-top:3px;">${time}${cCount ? ` • ${cCount} comment(s)` : ""}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      document.querySelectorAll(".version-item").forEach((el) => {
+        el.onclick = () => selectGeneration(el.dataset.gen);
+      });
+    }
+
+    function selectGeneration(genId) {
+      const g = state.generations.find((x) => x.id === genId);
+      if (!g) return;
+      state.selectedGenId = genId;
+      renderVersions();
+
+      const preview = $("previewArea");
+      if (g.status === "done") {
+        preview.innerHTML = `<video controls src="${g.videoUrl}?t=${Date.now()}"></video>`;
+      } else if (g.status === "rendering") {
+        preview.innerHTML = `<div class="empty">Rendering ${escapeHtml(g.filename)}... check progress log.</div>`;
+      } else {
+        preview.innerHTML = `<div class="empty">This render failed. Try generating a new copy.</div>`;
+      }
+
+      $("commentSection").style.display = "flex";
+      $("activeVersionTitle").textContent = `${g.riddleId} — Version v${g.version}`;
+      $("versionMeta").textContent = `File: output/${g.filename} | Theme: ${g.themeId} | Brand: ${g.brandName} (${g.brandHandle})`;
+
+      const comments = g.comments || [];
+      $("commentsList").innerHTML = comments.length
+        ? comments
+            .map(
+              (c) => `<div class="comment">${escapeHtml(c.text)}<small>${new Date(c.createdAt).toLocaleString()}</small></div>`
+            )
+            .join("")
+        : `<div style="font-size:11px;color:var(--muted);">No comments on this version yet.</div>`;
+    }
+
+    function updateJobUI(job) {
+      const pill = $("jobStatus");
+      const btn = $("generateBtn");
+      if (!job) {
+        pill.textContent = "Idle — Ready to generate";
+        pill.className = "status-pill";
+        btn.disabled = false;
+        return;
+      }
+      $("logWrap").style.display = "block";
+      $("logBox").textContent = (job.logs || []).join("\n");
+      $("logBox").scrollTop = $("logBox").scrollHeight;
+
+      if (job.status === "running") {
+        pill.textContent = `Rendering ${job.riddleId} v${job.version}...`;
+        pill.className = "status-pill running";
+        btn.disabled = true;
+      } else if (job.status === "done") {
+        pill.textContent = `Completed ${job.riddleId} v${job.version}`;
+        pill.className = "status-pill";
+        btn.disabled = false;
+      } else {
+        pill.textContent = `Failed: ${job.error || "Check logs"}`;
+        pill.className = "status-pill";
+        btn.disabled = false;
+      }
+    }
+
+    function startPolling() {
+      if (state.polling) return;
+      state.polling = true;
+      const timer = setInterval(async () => {
+        const res = await fetch("/api/job");
+        const { activeJob } = await res.json();
+        updateJobUI(activeJob);
+        if (!activeJob || activeJob.status !== "running") {
+          clearInterval(timer);
+          state.polling = false;
+          await fetchState();
+          if (activeJob && activeJob.id) {
+            selectGeneration(activeJob.id);
+          }
+        }
+      }, 2000);
+    }
+
+    $("generateBtn").onclick = async () => {
+      if (!state.selectedRiddleId) return;
+      const payload = {
+        riddleId: state.selectedRiddleId,
+        themeId: state.selectedThemeId,
+        customBackground:
+          state.selectedThemeId === "cinematic-hybrid" ? $("customBgSelect").value : "",
+        voice: $("voiceSelect").value,
+        brandName: $("brandName").value,
+        brandHandle: $("brandHandle").value,
+        timerSeconds: Number($("timerSeconds").value || 12),
+        hook: $("hookInput").value,
+        riddle: $("riddleInput").value,
+        hint: $("hintInput").value,
+        answer: $("answerInput").value,
+        noTts: $("noTts").checked,
+        parentId: state.parentGenId,
+        revisionNote: $("revisionNote").value,
+      };
+      const res = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.error || "Could not start render");
+        return;
+      }
+      state.selectedGenId = data.generation.id;
+      $("revisionNote").value = "";
+      $("copyBanner").style.display = "none";
+      updateJobUI(data.job);
+      await fetchState();
+      selectGeneration(data.generation.id);
+      startPolling();
+    };
+
+    $("saveCommentBtn").onclick = async () => {
+      const text = $("newCommentText").value.trim();
+      if (!state.selectedGenId || !text) return;
+      const res = await fetch("/api/comment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ generationId: state.selectedGenId, text }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        state.generations = data.generations;
+        $("newCommentText").value = "";
+        selectGeneration(state.selectedGenId);
+      }
+    };
+
+    $("cloneBtn").onclick = () => {
+      const g = state.generations.find((x) => x.id === state.selectedGenId);
+      if (!g) return;
+      state.selectedRiddleId = g.riddleId;
+      state.selectedThemeId = g.themeId;
+      state.selectedCustomBg = g.customBackground || "";
+      state.parentGenId = g.id;
+      $("brandName").value = g.brandName || "MINDFUEL LAB";
+      $("brandHandle").value = g.brandHandle || "@themindfuel.lab";
+      $("voiceSelect").value = g.voice || "en-US-AndrewNeural";
+      $("timerSeconds").value = g.timerSeconds || 12;
+      $("hookInput").value = g.hook || "";
+      $("riddleInput").value = g.riddle || "";
+      $("hintInput").value = g.hint || "";
+      $("answerInput").value = g.answer || "";
+      $("noTts").checked = Boolean(g.noTts);
+      const latestComment = (g.comments || []).slice(-1)[0]?.text || "";
+      $("revisionNote").value = $("newCommentText").value.trim() || latestComment;
+      const banner = $("copyBanner");
+      banner.textContent = `Editing a NEW copy based on ${g.riddleId} v${g.version}. Original v${g.version} will be preserved untouched.`;
+      banner.style.display = "block";
+      renderThemes();
+      renderBackgroundOptions();
+      renderRiddles();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    $("copyPromptBtn").onclick = async () => {
+      const g = state.generations.find((x) => x.id === state.selectedGenId);
+      if (!g) return;
+      const notes = [
+        $("newCommentText").value.trim(),
+        ...(g.comments || []).map((c) => `- ${c.text}`),
+      ]
+        .filter(Boolean)
+        .join("\n");
+      const msg = `Revision request for ${g.riddleId} v${g.version} (${g.filename}, theme: ${g.themeId}):\n${notes || "(add your feedback here)"}\nPlease preserve v${g.version} and create a new copy.`;
+      await navigator.clipboard.writeText(msg);
+      alert("Copied revision note to clipboard!");
+    };
+
+    $("previewVoiceBtn").onclick = async () => {
+      const btn = $("previewVoiceBtn");
+      const audio = $("voiceAudio");
+      const voice = $("voiceSelect").value;
+      btn.disabled = true;
+      btn.textContent = "Loading...";
+      try {
+        audio.src = `/api/voice-preview?voice=${encodeURIComponent(voice)}`;
+        await audio.play();
+        btn.textContent = "🔊 Playing";
+        audio.onended = () => {
+          btn.disabled = false;
+          btn.textContent = "🔊 Play";
+        };
+        audio.onerror = () => {
+          btn.disabled = false;
+          btn.textContent = "🔊 Play";
+          alert("Could not load voice preview.");
+        };
+      } catch (e) {
+        btn.disabled = false;
+        btn.textContent = "🔊 Play";
+        alert("Could not play voice preview.");
+      }
+    };
+
+    $("customBgSelect").onchange = () => {
+      state.selectedCustomBg = $("customBgSelect").value;
+    };
+
+    $("copyBgPromptBtn").onclick = async () => {
+      const r = state.riddles.find((x) => x.id === state.selectedRiddleId);
+      const prompt = r?.safeBgPrompt || "Moody atmospheric abstract vertical 9:16 background, no text, no people.";
+      await navigator.clipboard.writeText(prompt);
+      alert("Copied spoiler-free background prompt to clipboard!");
+    };
+
+    $("uploadBgBtn").onclick = async () => {
+      const input = $("bgUploadInput");
+      const file = input.files?.[0];
+      if (!file) return alert("Choose a PNG, JPG, or WEBP image first.");
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const res = await fetch("/api/upload-background", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ filename: file.name, dataUrl: reader.result }),
+        });
+        const data = await res.json();
+        if (!res.ok) return alert(data.error || "Upload failed");
+        state.backgrounds = data.backgrounds;
+        state.selectedCustomBg = data.filename;
+        renderBackgroundOptions();
+        $("customBgSelect").value = data.filename;
+        input.value = "";
+        alert(`Uploaded ${data.filename} to public/backgrounds/ and selected it!`);
+      };
+      reader.readAsDataURL(file);
+    };
+
+    $("versionScope").onchange = renderVersions;
+    $("filterMode").onchange = renderRiddles;
+    $("filterCategory").onchange = renderRiddles;
+    $("searchInput").oninput = renderRiddles;
+
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    fetchState();
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "gen-legacy-001",
+    "riddleId": "riddle-001",
+    "version": 1,
+    "parentId": null,
+    "filename": "riddle-001-bright-idea.mp4",
+    "videoUrl": "/videos/riddle-001-bright-idea.mp4",
+    "themeId": "bright-idea",
+    "voice": "en-US-AndrewNeural",
+    "brandName": "DAILY BRAIN GYM",
+    "brandHandle": "@dailybraingym",
+    "timerSeconds": 8,
+    "noTts": false,
+    "hook": "Only sharp minds get this.",
+    "riddle": "I speak without a mouth and hear without ears. I have no body, but I come alive with the wind. What am I?",
+    "hint": "Think about a sound that repeats itself in nature",
+    "answer": "An echo",
+    "createdAt": "2026-12-22T15:47:55.710Z",
+    "comments": [],
+    "status": "done"
+  }
+]
